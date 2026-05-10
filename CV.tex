@@ -50,7 +50,7 @@
     nohead
 ]{geometry}
 
-\renewcommand{\baselinestretch}{1.5} % 行间距设为1.5
+\renewcommand{\baselinestretch}{1.3} % 行间距设为1.5
 
 \usepackage{titlesec}
 \usepackage{enumitem}
@@ -100,9 +100,9 @@
 
 \centerline{\normalsize{\faPhone\ 135-0739-5973 \quad \faEnvelopeO\ \href{mailto:huangjle7@sysu.edu.cn}{huangjle7@sysu.edu.cn}}} 
 
-\centerline{\normalsize{\faGithubSquare\ \href{https://github.com/maksymilan}{https://github.com/maksymilan} \quad \faRssSquare\ \href{https://maksymilan.github.io/}{https://maksymilan.github.io}}} 
+\centerline{\normalsize{\faGithubSquare\ \href{https://github.com/ItookapillinGZ}{https://github.com/ItookapillinGZ}}} 
     
-\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faGraduationCap}\ 教育背景}    
+\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faGraduationCap}\ 教育背景}      
 
 \textbf{中山大学} \hfill 2021.09 -- 2025.06 \\
 数学学院 \quad 数学与应用数学 \quad \textbf{本科} 
@@ -110,15 +110,15 @@
 \projectsep
 
 \textbf{中山大学} \hfill 2025.09 -- 至今 \\
-数学学院 \quad 应用数学 \quad \textbf{硕士} \titlebreak
-\begin{itemize}[nosep, topsep=\intraProjectListTopSep]
+数学学院 \quad 应用数学 \quad \textbf{硕士} \\[-0.2em] % 使用负间距微调，消除过大的空行
+\begin{itemize}[nosep, topsep=-0.1em] % 将 topsep 设置为负值或极小值
     \item \textbf{核心课程}：人工智能算法基础、机器学习与数据挖掘、数据库原理与应用
 \end{itemize}
 
 \section{\makebox[\widthof{\faUsers}][c]{\color{CVBlue}\faUsers}\ 项目经历}
 
 % --- 第一个项目：CodePDE-Agent (保留数据) ---
-\textbf{基于 LLM 的 1D 反应扩散方程自动求解器进化框架 (CodePDE-Agent)} \hfill 2024.12 -- 至今 \titlebreak
+\textbf{基于 LLM 的 1D 反应扩散方程自动求解器进化框架 (CodePDE-Agent)} \hfill 2026.4 -- 至今 \titlebreak
 项目描述：开发了一套基于 LLM 的“生成-评估-反馈”闭环演化框架，针对物理方程自动生成并迭代高性能数值解法代码。
 \begin{itemize}[nosep, topsep=\intraProjectListTopSep]
     \item \textbf{数值进化机制}：利用 LLM 生成基于 \textbf{Strang Splitting (对称分步法)} 与 \textbf{谱方法 (Spectral Methods)} 的求解器；通过多尺度时间步长测试自动计算 \textbf{数值收敛阶 (Convergence Rate)}。
@@ -129,7 +129,7 @@
 \projectsep
 
 % --- 第三个项目：多智能体代码重构（突出三个框架） ---
-\textbf{基于多智能体协同 (Multi-Agent) 的代码库自动化重构引擎} \hfill 2024.08 -- 2024.11 \titlebreak
+\textbf{基于多智能体协同 (Multi-Agent) 的代码库自动化重构引擎} \hfill 2026.01 -- 2026.02 \titlebreak
 项目描述：开发了一套全自动化的代码现代化重构系统。通过多智能体协作模式，实现了从代码审计到安全重构的完整闭环。
 \begin{itemize}[nosep, topsep=\intraProjectListTopSep]
     \item \textbf{Skill Loading (技能解耦)}：通过封装原子化 Skill 实现了对 LLM 能力的精准约束，构建了具备垂直领域知识的智能体矩阵（TypeMaster, Auditor, Leo），显著降低复杂重构任务中的逻辑幻觉。
@@ -140,7 +140,7 @@
 \projectsep
 
 % --- 第二个项目：API 集成 Agent (去数据化) ---
-\textbf{基于隔离沙盒的自主式 API 集成 Agent (Self-Operating Integrator)} \hfill 2024.03 -- 2024.07 \titlebreak
+\textbf{基于隔离沙盒的自主式 API 集成 Agent (Self-Operating Integrator)} \hfill 2026.02 -- 2026.03 \titlebreak
 项目描述：设计并实现了一套具备物理隔离、数据强校验与环境自愈能力的自主式 API 集成智能体框架。
 \begin{itemize}[nosep, topsep=\intraProjectListTopSep]
     \item \textbf{任务级物理隔离}：利用 \textbf{Git Worktree} 机制动态构建 Sandbox 环境。有效解决了 Agent 在并行处理多个集成任务时的依赖冲突与代码污染问题。
