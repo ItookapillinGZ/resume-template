@@ -1,5 +1,4 @@
-\documentclass[11pt]{article}
-
+\documentclass[10pt]{article}
 
 \setlength{\parindent}{0pt}
 \usepackage{xltxtra}
@@ -16,92 +15,62 @@
 \usepackage{fontspec}
 \usepackage{xeCJK}
 \usepackage{enumitem}
-\CJKsetecglue{} %% 取消中文与数字之间的间隙
+\CJKsetecglue{} 
 
-
-%% 主文档字体设置
-\setmainfont[
-    Path = fonts/Main/,
-    Extension = .otf,
-    BoldFont = texgyretermes-bold.otf, % 加粗字体
-]{texgyretermes-regular.otf} % 正文字体
-
-% 中文字体设置
-\setCJKmainfont[
-    Path = fonts/hansans/,
-    Extension = .ttf,
-    BoldFont = NotoSansSC-Bold.ttf, % 加粗字体
-]{NotoSansSC-Regular.otf} % 正文字体
-
+% --- 请确保以下路径指向你本地的字体文件 ---
+% \setmainfont[Path = fonts/Main/, Extension = .otf, BoldFont = texgyretermes-bold.otf]{texgyretermes-regular.otf}
+% \setCJKmainfont[Path = fonts/hansans/, Extension = .ttf, BoldFont = NotoSansSC-Bold.ttf]{NotoSansSC-Regular.otf}
 
 \usepackage{relsize}
 \usepackage{xspace}
-
-% 使用 fontawesome（部分图标）
 \usepackage{fontawesome} 
 
-% A4纸，上下左右边距
+% --- 页面边距微调：确保美观度 ---
 \usepackage[
     a4paper,
     left=1.2cm,
     right=1.2cm,
-    top=1.5cm,
+    top=1cm,
     bottom=1cm,
     nohead
 ]{geometry}
 
-\renewcommand{\baselinestretch}{1.5} % 行间距设为1.5
+% --- 关键：调整行间距为 1.35，撑起页面高度 ---
+\renewcommand{\baselinestretch}{1.25} 
 
 \usepackage{titlesec}
-\usepackage{enumitem}
-\setlist{noitemsep} % 取消列表项间的额外间距
-%\setlist{nosep} % 取消所有垂直间距
-\setlist[itemize]{topsep=0.25em, leftmargin=*}
-\setlist[enumerate]{topsep=0.25em, leftmargin=*}
+\setlist{noitemsep} 
+\setlist[itemize]{topsep=0.2em, leftmargin=*, parsep=0.1em, itemsep=0.25em} 
 
-% --- 用于控制【不同项目之间】的垂直距离 ---
+% --- 关键：调整项目间距，解决底部留白 ---
 \newlength{\interProjectSpacing}
-\setlength{\interProjectSpacing}{0.9em} % <--- 在此调整项目之间的距离
+\setlength{\interProjectSpacing}{0.8em} 
 \newcommand{\projectsep}{\vspace{\interProjectSpacing}}
 
-% --- 用于控制【项目标题】与下方【项目描述】的距离 ---
 \newlength{\intraProjectTitleSep}
-\setlength{\intraProjectTitleSep}{0.4em} % <--- 在此调整标题和描述的距离
+\setlength{\intraProjectTitleSep}{0.2em} 
 \newcommand{\titlebreak}{\\[\intraProjectTitleSep]}
 
-% --- 用于控制【项目描述】与下方【要点列表】的距离 ---
 \newlength{\intraProjectListTopSep}
-\setlength{\intraProjectListTopSep}{0.2em} % <--- 在此调整描述和列表的距离
+\setlength{\intraProjectListTopSep}{0.15em} 
 
-% =======================================================================
-
-
-\titleformat{\section}         % 定制 \section 命令 
-{\large\bfseries\raggedright} % 将 section 标题设置为大号、粗体且左对齐
-{}{0em}                      % 可用于为所有 section 添加前缀（如“章节...”）
-{}                           % 可用于在标题前插入代码
-[{\color{CVBlue}\titlerule}]  % 在标题后插入一条横线
-\titlespacing*{\section}{0cm}{*1.6}{*1.2}
-
-
+% --- 关键：Section 标题间距与样式微调 ---
+\titleformat{\section}
+{\large\bfseries\raggedright}
+{}{0em}
+{}
+[{\color{CVBlue}\titlerule[0.8pt]}] % 稍微加粗横线
+\titlespacing*{\section}{0cm}{1.8ex}{1.2ex}
 
 \begin{document}
 \pagenumbering{gobble}
 
-%%%% 利用tikz来定位照片
-\begin{tikzpicture}[remember picture, overlay] 
-    \node[anchor = north east] at ($(current page.north east)+(-2cm,-1.2cm)$) {\includegraphics[height=3cm]{avatar.jpg}};
-  \end{tikzpicture}%
-  %%%% 利用tikz来定位学校Logo，这里只在第一页显示
-  \begin{tikzpicture}[remember picture, overlay] 
-    \node[anchor = north west] at ($(current page.north west)+(0.5cm,+1.0cm)$) {\includegraphics[height=6cm]{zju.png}};
-  \end{tikzpicture}%
 \centerline{\LARGE\bfseries{黄家乐}} 
 
+\vspace{0.3em}
 \centerline{\normalsize{\faPhone\ 135-0739-5973 \quad \faEnvelopeO\ \href{mailto:huangjle7@sysu.edu.cn}{huangjle7@sysu.edu.cn}}} 
+\centerline{\normalsize{\faGithubSquare\ \href{https://github.com/ItookapillinGZ}{github.com/ItookapillinGZ}}} 
 
-\centerline{\normalsize{\faGithubSquare\ \href{https://github.com/maksymilan}{https://github.com/maksymilan} \quad \faRssSquare\ \href{https://maksymilan.github.io/}{https://maksymilan.github.io}}} 
-    
 \section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faGraduationCap}\ 教育背景}    
 
 \textbf{中山大学} \hfill 2021.09 -- 2025.06 \\
@@ -110,55 +79,52 @@
 \projectsep
 
 \textbf{中山大学} \hfill 2025.09 -- 至今 \\
-数学学院 \quad 应用数学 \quad \textbf{硕士} \titlebreak
-\begin{itemize}[nosep, topsep=\intraProjectListTopSep]
+数学学院 \quad 应用数学 \quad \textbf{硕士} \\[-0.3em] % 使用负间距微调，消除过大的空行
+\begin{itemize}[nosep, topsep=-0.2em] % 将 topsep 设置为负值或极小值
     \item \textbf{核心课程}：人工智能算法基础、机器学习与数据挖掘、数据库原理与应用
 \end{itemize}
 
 \section{\makebox[\widthof{\faUsers}][c]{\color{CVBlue}\faUsers}\ 项目经历}
 
-% --- 第一个项目：CodePDE-Agent (保留数据) ---
-\textbf{基于 LLM 的 1D 反应扩散方程自动求解器进化框架 (CodePDE-Agent)} \hfill 2024.12 -- 至今 \titlebreak
+\textbf{基于 LLM 的 1D 反应扩散方程自动求解器进化框架 (CodePDE-Agent)} \hfill 2026.05 -- 至今 \titlebreak
 项目描述：开发了一套基于 LLM 的“生成-评估-反馈”闭环演化框架，针对物理方程自动生成并迭代高性能数值解法代码。
-\begin{itemize}[nosep, topsep=\intraProjectListTopSep]
-    \item \textbf{数值进化机制}：利用 LLM 生成基于 \textbf{Strang Splitting (对称分步法)} 与 \textbf{谱方法 (Spectral Methods)} 的求解器；通过多尺度时间步长测试自动计算 \textbf{数值收敛阶 (Convergence Rate)}。
+\begin{itemize}[itemsep=0.15em, topsep=0.1em]
+    \item \textbf{数值进化机制}：利用 LLM 生成基于 Strang Splitting 与谱方法的求解器；通过多尺度时间步长测试自动计算 \textbf{数值收敛阶 (Convergence Rate $\approx 1.96$)}。
     \item \textbf{智能反馈注入}：构建分级反馈逻辑，根据计算结果判定“物理不稳定性”或“次优收敛”等数学问题，动态注入诊断指令引导模型修复。
-    \item \textbf{核心成果}：引导 LLM 实现二阶对称算法，在多个样本测试中达到理论二阶时间收敛精度 (\textbf{Average Rate $\approx 1.96$})；通过反馈机制迫使 Agent 引入谱截断去混叠与物理值域约束。
+    \item \textbf{核心成果}：成功引导 LLM 实现二阶对称算法，通过反馈机制迫使 Agent 引入谱截断去混叠与物理值域约束，显著提升演化稳定性。
 \end{itemize}
 
 \projectsep
 
-% --- 第三个项目：多智能体代码重构（突出三个框架） ---
-\textbf{基于多智能体协同 (Multi-Agent) 的代码库自动化重构引擎} \hfill 2024.08 -- 2024.11 \titlebreak
+\textbf{基于多智能体协同 (Multi-Agent) 的代码库自动化重构引擎} \hfill 2026.02 -- 2026.03 \titlebreak
 项目描述：开发了一套全自动化的代码现代化重构系统。通过多智能体协作模式，实现了从代码审计到安全重构的完整闭环。
-\begin{itemize}[nosep, topsep=\intraProjectListTopSep]
-    \item \textbf{Skill Loading (技能解耦)}：通过封装原子化 Skill 实现了对 LLM 能力的精准约束，构建了具备垂直领域知识的智能体矩阵（TypeMaster, Auditor, Leo），显著降低复杂重构任务中的逻辑幻觉。
-    \item \textbf{Task System (任务感知)}：设计状态感知型任务管理系统，支持任务动态分发、优先级排序及 \textbf{Dependency Tracking (依赖追踪)}，确保重构过程的顺序一致性。
-    \item \textbf{Agent Team (团队协同)}：建立基于 \textbf{Inbox 消息总线} 的异步通信协议，实现了专家智能体间的协同审计与权威合并机制，确保输出代码在逻辑、性能及类型提示上实现最优解。
+\begin{itemize}[itemsep=0.15em, topsep=0.1em]
+    \item \textbf{Skill Loading}：通过封装原子化 Skill 实现对能力的精准约束，构建具备垂直领域知识的智能体矩阵（TypeMaster, Auditor, Leo），显著降低逻辑幻觉。
+    \item \textbf{Task System}：设计状态感知型任务管理系统，支持任务动态分发、优先级排序及 \textbf{Dependency Tracking}，确保重构过程顺序一致。
+    \item \textbf{Agent Team}：建立基于 \textbf{Inbox 消息总线} 的异步通信协议，实现专家智能体间的协同审计与权威合并机制，确保代码输出最优解。
 \end{itemize}
 
 \projectsep
 
-% --- 第二个项目：API 集成 Agent (去数据化) ---
-\textbf{基于隔离沙盒的自主式 API 集成 Agent (Self-Operating Integrator)} \hfill 2024.03 -- 2024.07 \titlebreak
+\textbf{基于隔离沙盒的自主式 API 集成 Agent (Self-Operating Integrator)} \hfill 2026.03 -- 2026.04 \titlebreak
 项目描述：设计并实现了一套具备物理隔离、数据强校验与环境自愈能力的自主式 API 集成智能体框架。
-\begin{itemize}[nosep, topsep=\intraProjectListTopSep]
-    \item \textbf{任务级物理隔离}：利用 \textbf{Git Worktree} 机制动态构建 Sandbox 环境。有效解决了 Agent 在并行处理多个集成任务时的依赖冲突与代码污染问题。
-    \item \textbf{契约式数据校验}：强制使用 \textbf{Pydantic v2} 对第三方异构 API 的响应报文进行严谨的 Schema 建模。利用模型验证机制将故障定位前移，确保核心业务逻辑输入的确定性。
-    \item \textbf{环境自愈循环}：针对跨平台开发环境频发的编码冲突，为 Agent 引入“物理环境感知能力”。Agent 能够捕获运行时 Traceback 并在下一轮迭代中自主重构代码，实现 0 人工干预的闭环自愈。
+\begin{itemize}[itemsep=0.15em, topsep=0.1em]
+    \item \textbf{任务级物理隔离}：利用 \textbf{Git Worktree} 机制动态构建 Sandbox 环境，有效解决了多任务并行处理时的依赖冲突与代码污染问题。
+    \item \textbf{契约式数据校验}：使用 \textbf{Pydantic v2} 对异构 API 响应进行严谨 Schema 建模，利用模型验证机制将故障定位前移，确保业务逻辑输入的确定性。
+    \item \textbf{环境自愈循环}：为 Agent 引入物理环境感知能力，自动捕获运行时 Traceback 并自主重构代码，实现 0 人工干预的跨平台闭环自愈。
 \end{itemize}
 
 \section{\makebox[\widthof{\faCogs}][c]{\color{CVBlue}\faCogs}\ 技术栈}
-\begin{itemize}[nosep]
+\begin{itemize}[itemsep=0.15em, topsep=0.1em]
     \item \textbf{人工智能：} LLM Agent 架构、RAG、Prompt Engineering、多智能体协同协议
-    \item \textbf{编程语言：} \textbf{Python} (熟练, 熟悉异步编程/类型推导), \textbf{Go} (并发编程), C++, SQL
-    \item \textbf{工具/框架：} Pydantic v2, Ruff, NumPy, PyFFT, Git, Docker, LaTeX, Linux
+    \item \textbf{编程语言：} \textbf{Python} (熟练, 熟悉异步/类型推导), C++, SQL
+    \item \textbf{工具/框架：} Claude Code, Pydantic v2, Transformers, NumPy, PyFFT, Git
 \end{itemize}
 
 \section{\makebox[\widthof{\faInfo}][c]{\color{CVBlue}\faInfo}\ 其他}
-\begin{itemize}[parsep=0.5ex]
-    \item \textbf{英语水平：} \textbf{IELTS 7.0}, CET-6
-    \item \textbf{个人开源：} \textbf{GitHub} (\href{https://github.com/maksymilan}{github.com/maksymilan}) 包含 PDE 自动求解器及代码重构引擎源码
-    \item \textbf{技术博客：} \href{https://maksymilan.github.io/}{https://maksymilan.github.io/}
+\begin{itemize}[parsep=0.4ex]
+    \item \textbf{英语水平}：\textbf{IELTS 7.0}, CET-6
+    \item \textbf{个人开源}：\href{https://github.com/ItookapillinGZ}{github.com/ItookapillinGZ} 
 \end{itemize}
+
 \end{document}
